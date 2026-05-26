@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>xAI Voice Agent</title>
+    <link rel="stylesheet" href="/static/styles.css?v=ten-out-of-ten-1">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>xAI Voice</h1>
+            <p id="status">Disconnected</p>
+          </div>
+        </div>
+
+        <button id="new-dialogue" class="secondary-button">New Dialogue</button>
+        <div id="history" class="history"></div>
+
+        <section class="tokens">
+          <span>Tokens</span>
+          <strong id="token-total">0</strong>
+          <small id="token-detail">In 0 / Out 0</small>
+        </section>
+      </aside>
+
+      <section class="conversation">
+        <div id="transcript" class="transcript"></div>
+        <div class="controls">
+          <button id="mic" class="mic-button">Start Talking</button>
+        </div>
+      </section>
+
+      <aside class="settings-pane" id="settings-pane">
+        <header class="settings-header">
+          <h2>Agent Settings</h2>
+          <p class="settings-meta" id="settings-meta">Loading…</p>
+        </header>
+
+        <form id="settings-form" class="settings-form">
+          <label class="settings-field">
+            <span>System prompt</span>
+            <textarea id="setting-instructions" rows="6" required></textarea>
+          </label>
+
+          <label class="settings-field">
+            <span>Voice</span>
+            <select id="setting-voice">
+              <option value="eve">eve</option>
+              <option value="ara">ara</option>
+              <option value="rex">rex</option>
+              <option value="sal">sal</option>
+              <option value="leo">leo</option>
+            </select>
+          </label>
+
+          <div class="settings-grid">
+            <label class="settings-field">
+              <span>Temperature</span>
+              <input id="setting-temperature" type="number" min="0" max="2" step="0.05" required>
+            </label>
+            <label class="settings-field">
+              <span>Max output tokens</span>
+              <input id="setting-max-tokens" type="number" min="1" max="32768" step="1" required>
+            </label>
+            <label class="settings-field">
+              <span>VAD threshold</span>
+              <input id="setting-vad-threshold" type="number" min="0" max="1" step="0.05" required>
+            </label>
+            <label class="settings-field">
+              <span>VAD silence (ms)</span>
+              <input id="setting-vad-silence" type="number" min="0" max="10000" step="50" required>
+            </label>
+          </div>
+
+          <p class="settings-hint">Edits auto-save as a new version when you start talking.</p>
+          <p id="settings-status" class="settings-status"></p>
+        </form>
+
+        <section class="settings-history-section">
+          <h3>Versions</h3>
+          <div id="settings-versions" class="settings-versions"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/app.js?v=ten-out-of-ten-1"></script>
+  </body>
+</html>

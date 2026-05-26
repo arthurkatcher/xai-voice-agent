@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=xAI Voice Agent
+Comment=Talk to Grok via voice
+Exec=/home/bionics/xai-voice-agent/.venv/bin/python /home/bionics/xai-voice-agent/server.py
+Icon=/home/bionics/xai-voice-agent/assets/icon.svg
+Terminal=false
+Type=Application
+Categories=Utility;Audio;
+StartupNotify=true
