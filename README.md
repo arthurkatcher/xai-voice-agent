@@ -12,7 +12,7 @@ Talk naturally with Grok using your microphone. Interrupt mid-sentence, get inst
 
 ### Core Voice Experience
 - **True real-time voice** powered by `grok-voice-latest` via the xAI Realtime API
-- **Full barge-in support** — interrupt Grok mid-response by speaking or clicking
+- **Full barge-in support** — interrupt Grok mid-response by speaking
 - **Server-side Voice Activity Detection (VAD)** with configurable threshold and silence timeout
 - **Streaming audio + text** — hear responses while they are being generated
 - **Live transcription** of your voice using `grok-2-audio`
@@ -33,9 +33,8 @@ Talk naturally with Grok using your microphone. Interrupt mid-sentence, get inst
 ### Developer Experience
 - **Detailed debug logging** (JSONL) with optional full audio capture
 - **Clean async architecture** (FastAPI + WebSocket)
-- **Two interfaces**: Modern browser UI (recommended) or native PySide6 desktop GUI
 
-## Quick Start (Recommended — Browser Mode)
+## Quick Start
 
 ```bash
 git clone https://github.com/arthurkatcher/xai-voice-agent.git
@@ -71,17 +70,6 @@ python server.py
 
 The interface will automatically open at http://127.0.0.1:8765.
 
-## Desktop GUI Mode
-
-For a native desktop experience (PySide6 + PyAudio):
-
-```bash
-pip install -r requirements-gui.txt
-python main.py
-```
-
-> Note: The browser interface is currently more feature-complete and actively maintained.
-
 ## Configuration
 
 All settings are managed via `.env`. Key options:
@@ -106,7 +94,7 @@ XAI_VOICE_LOG_FULL_AUDIO=1      # Include raw audio frames (very verbose)
 ## How It Works
 
 ```
-Browser / Desktop GUI
+Browser
         ↕ WebSocket (audio + events)
 FastAPI server (server.py)
         ↕
@@ -153,7 +141,6 @@ It was built extremely fast as a proof-of-concept. While the core voice loop is 
 - FastAPI + WebSocket
 - xAI Realtime API (`grok-voice-latest`)
 - aiosqlite + FTS5
-- PySide6 (optional desktop GUI)
 - Vanilla JavaScript frontend
 
 ## License

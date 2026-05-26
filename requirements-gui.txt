@@ -1,5 +1,0 @@
-# Optional desktop GUI (main.py) — not needed by the web server.
--r requirements.txt
-PySide6==6.7.2
-pyaudio==0.2.14
-numpy==1.26.4
